@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://deqa7obq8udd8"]
+
+[ext_resource type="Script" uid="uid://d220r3o3m4tsu" path="res://Scripts/bullet.gd" id="1_xjght"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_go701"]
+albedo_color = Color(1, 0.921632, 0.014888167, 1)
+emission_enabled = true
+emission = Color(0.9619751, 1, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_a02cp"]
+radius = 0.04
+height = 0.08
+
+[node name="Bullet" type="Node3D" unique_id=1056561041]
+script = ExtResource("1_xjght")
+
+[node name="BulletMesh" type="MeshInstance3D" parent="." unique_id=2134818489]
+material_override = SubResource("StandardMaterial3D_go701")
+mesh = SubResource("SphereMesh_a02cp")

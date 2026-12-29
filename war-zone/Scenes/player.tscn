@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://ccc8i22uioltl"]
+
+[ext_resource type="Script" uid="uid://bdc18q0ohv5y5" path="res://Scripts/player.gd" id="1_v0iea"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hb40a"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6fcb1"]
+albedo_color = Color(0.20141345, 0.20141345, 0.20141345, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_43d8j"]
+size = Vector3(0.16, 0.18, 0.5)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_m5d3l"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mkviv"]
+albedo_color = Color(0.2650177, 0.14756665, 0.060231283, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v0iea"]
+size = Vector3(0.1, 0.28, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1exbl"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cvnsp"]
+size = Vector3(0.11, 0.28, 0.14)
+
+[node name="Player" type="CharacterBody3D" unique_id=1890434055]
+script = ExtResource("1_v0iea")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1125418963]
+shape = SubResource("CapsuleShape3D_hb40a")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1032661425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Weapon" type="Node3D" parent="Camera3D" unique_id=454949741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.3, -0.65)
+
+[node name="GunBody" type="MeshInstance3D" parent="Camera3D/Weapon" unique_id=1574432114]
+material_override = SubResource("StandardMaterial3D_6fcb1")
+mesh = SubResource("BoxMesh_43d8j")
+
+[node name="Barrel" type="MeshInstance3D" parent="Camera3D/Weapon" unique_id=449271612]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.02, -0.43)
+mesh = SubResource("CylinderMesh_m5d3l")
+
+[node name="Grip" type="MeshInstance3D" parent="Camera3D/Weapon" unique_id=1627302405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0.12)
+material_override = SubResource("StandardMaterial3D_mkviv")
+mesh = SubResource("BoxMesh_v0iea")
+
+[node name="Magazine" type="MeshInstance3D" parent="Camera3D/Weapon" unique_id=1032797548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19, -0.14)
+material_override = SubResource("StandardMaterial3D_1exbl")
+mesh = SubResource("BoxMesh_cvnsp")
+
+[node name="MuzzleFlash" type="OmniLight3D" parent="Camera3D/Weapon" unique_id=1082025477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.72)
+visible = false
+light_color = Color(1, 0.63790804, 0, 1)
+light_energy = 3.0
+omni_range = 3.0
+
+[node name="BulletSpawn" type="Marker3D" parent="Camera3D/Weapon" unique_id=562098441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.75)
+
+[node name="ShootRay" type="RayCast3D" parent="Camera3D" unique_id=628181758]
+target_position = Vector3(0, 0, -100)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=169216690]
+
+[node name="AmmoLabel" type="Label" parent="HUD" unique_id=968013275]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 72.0
+offset_bottom = 43.0
+theme_override_font_sizes/font_size = 28
+text = "30 / 30"
+
+[node name="Crosshair" type="Label" parent="HUD" unique_id=645845158]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11.0
+offset_top = -27.0
+offset_right = 29.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 38
+text = "+"

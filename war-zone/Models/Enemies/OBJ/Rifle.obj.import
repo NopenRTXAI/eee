@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bl40uhcwhjb4t"
+path="res://.godot/imported/Rifle.obj-86c0d4b330f956014d4108cd5acd9172.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Rifle.obj-86c0d4b330f956014d4108cd5acd9172.mesh"]
+
+source_file="res://Models/Enemies/OBJ/Rifle.obj"
+dest_files=["res://.godot/imported/Rifle.obj-86c0d4b330f956014d4108cd5acd9172.mesh", "res://.godot/imported/Rifle.obj-86c0d4b330f956014d4108cd5acd9172.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
